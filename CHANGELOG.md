@@ -1,5 +1,7 @@
 # Unreleased
 
+- Audited the conversation against the textbook; restored the manipulation handbook, experimental extensions, educational rationale, reference links and a topic-to-chapter coverage index. Corrected homepage math delimiters and clarified the independent project scope.
+
 - Added a core AME chapter and homepage/navigation entry explaining swap decomposition, preserving E, E normal form, common-base cancellation and staged resolution, with worked examples and domain conditions.
 
 - Added a computational applications chapter covering affine, projective and log-space matrix representations, prior art, graph optimisation, operator fusion, parallel scans and bidirectional relations. Proposed research only; no new runtime backend or benchmark claims.
