@@ -1,0 +1,20 @@
+# Research and prior art
+
+## What is established?
+
+The [Mathematics Stack Exchange discussion](https://math.stackexchange.com/questions/30046/alternative-notation-for-exponents-logs-and-roots) includes triangular notation for powers and inverse operations. [Grant Sanderson’s Triangle of Power](https://www.3blue1brown.com/lessons/triangle-of-power/) explores reading powers, roots and logarithms through a shared picture. [Lê Nguyên Hoang](https://www.science4all.org/article/the-triangle-of-power/) develops compositions of triangles. Our E picture uses the same underlying exponential equality. An arrow stores the family explicitly so we can also connect additive and multiplicative steps. This compact representation still needs domain information.
+
+Composition is ordinary function composition written in execution order. Merge resembles operation fusion and Cancel resembles elimination of redundant computation. These are analogies with compiler transformations. Floating-point rounding can invalidate a rewrite as a bit-for-bit program transformation.
+
+[Bill Shillito’s reflected radical](https://www.solidangl.es/post/a-radical-new-look-for-logarithms) gives a different visual cue for the missing exponent. Here the location of the unknown carries that information. Both conventions express the ordinary logarithm with its usual restrictions.
+The [timing study](https://github.com/cenzwong/Relation-First-Mathematics/tree/main/benchmarks) compares repeated affine evaluations with and without simplification. The reduced direct expression took the least time at each sampled size. These measurements exclude the work of discovering the rewrite.
+
+## What remains open?
+
+No novelty, speed advantage or learning benefit is claimed. One experiment would assign learners randomly to conventional instruction or equal-time instruction comparing triangles with conventional notation. Measure delayed accuracy on unseen inverse problems, time including translation, and errors involving zero. Register outcomes and obtain appropriate review before collecting data. No such study has been run.
+
+A repeated unknown such as $x^2+x$ needs access to the earlier input. A nested parameter such as $2^{3x+1}=128$ can instead be solved in stages. The outer triangle forces exponent seven. Reverse the inner path by subtracting one and dividing by three to get two. A general solver for branching constraints remains open in this project.
+
+## Review
+
+All project proofs await independent review. There is no formal proof assistant verification. The textbook, diagrams and software were developed with substantial AI assistance. Compare the [claim registry](https://github.com/cenzwong/Relation-First-Mathematics/tree/main/research) with the arguments here and [submit a review](https://github.com/cenzwong/Relation-First-Mathematics/issues). Include exact assumptions and a minimal counterexample if possible.

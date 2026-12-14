@@ -1,0 +1,49 @@
+# Visual guide
+
+You need only addition and multiplication to start. By the end you should be able to read the same picture three ways and explain why the answer changes when you move the question.
+
+## Two trays, three cups each
+
+Put two cups on a table and add three loose cups. You have five. Now put three cups on **each** of two trays. You have six. The numbers stayed the same. The letter at the centre tells you how they are related.
+
+![A combines two groups. The blue corner holds their total.](assets/A.svg){width=65%}
+
+![M counts two equal groups of three.](assets/M.svg){width=65%}
+
+Cover the left corner of M. To find how many trays hold six cups, take groups of three out of six. You get two trays. Cover the top instead and share the six cups equally between two trays. You get three cups on each.
+
+## Three doublings
+
+Start with one sheet and double the number of sheets at each round. Two is now the growth factor. Three counts rounds.
+
+| Round | What changed | Sheets |
+|---:|---|---:|
+| 0 | Start | 1 |
+| 1 | Double one | 2 |
+| 2 | Double two | 4 |
+| 3 | Double four | 8 |
+
+![E records the factor at left and the number of rounds above.](assets/E.svg){width=65%}
+
+In the [online guide](https://cenzwong.github.io/Relation-First-Mathematics/guide.html), select a corner to make it the blue answer. Change either white value using the boxes. The three buttons above the drawing restore the sample numbers for each family.
+
+<div class="triangle"></div>
+
+| Cover | Ask | Read |
+|---|---|---|
+| Right | How many sheets? | $2^3=8$ |
+| Left | Which factor, used three times, gives eight? | $\sqrt[3]{8}=2$ |
+| Top | How many doublings give eight? | $\log_2 8=3$ |
+
+A logarithm asks for an exponent. A root asks for a base. Try changing eight to 512 while the top is blue. Six more doublings multiply eight by 64, so the nine rounds give 512.
+
+## From picture to calculation
+
+Keep the two lower corners on the page and write the apex and family on an arrow between them. For the last puzzle write $2 \xrightarrow[E]{?} 512$. In Python, omit the unknown field.
+
+~~~python
+from relation_first import resolve
+assert resolve("E", b=2, a=512).p == 9
+~~~
+
+**Try it.** Could the base be one with the same result? Each round would leave one sheet, so no exponent works. See @sec-found for the complete rules.

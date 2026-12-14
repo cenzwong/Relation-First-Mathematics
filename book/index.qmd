@@ -1,0 +1,46 @@
+---
+sidebar: false
+toc: false
+page-layout: full
+---
+
+# Overview {.unnumbered}
+
+::: {.content-visible when-format="html"}
+:::: {.hero}
+::: {.intro}
+## One relation, <br>three questions. {.unlisted .unnumbered}
+
+```{=html}
+<div class="questions"><button data-question>What is the base?</button><button data-question>What is the exponent?</button><button data-question>What is the result?</button></div>
+```
+
+Two cubed is eight. Where do roots and logarithms fit? Choose a question or a corner of the triangle to see how the same three numbers give all three answers.
+
+[Start visual guide →](guide.qmd){.start} [Textbook →](foundations.qmd)
+:::
+```{=html}
+<div class="triangle" data-home><img src="assets/E.svg" alt="Two cubed is eight"></div>
+```
+::::
+:::
+
+## Three fundamental relations {.unlisted .unnumbered .headline}
+
+| Relation | Equation | Given two, find the third | Typical use |
+|---|---|---|---|
+| **Addition** | $b+p=a$ | First addend, second addend or sum | Combining quantities |
+| **Multiplication** | $bp=a$ | First factor, second factor or product | Scaling |
+| **Powers** | $b^p=a$ | Base, exponent or result | Compound growth |
+
+Some pairs give many answers or none. The [domain rules](foundations.qmd) explain when each question has a unique solution.
+
+## How to use this book {.unnumbered}
+
+Start with a triangle, then turn several triangles into a path. The [playground](playground.qmd) can run a path in either direction when the steps are reversible. The [Python API](api.qmd) lets you inspect each calculation.
+
+The arithmetic is standard. Whether these diagrams help learners choose inverse operations is an [open research question](research.qmd). This experimental edition received substantial AI assistance and awaits independent mathematical review. [Contribute a correction or counterexample](https://github.com/cenzwong/Relation-First-Mathematics/blob/main/CONTRIBUTING.md).
+
+```{=html}
+<a href="Relations.pdf" download>Download the English textbook (PDF)</a>
+```

@@ -1,0 +1,45 @@
+project:
+  type: book
+  pre-render: node ../scripts/figures.mjs
+  resources: [assets/*]
+book:
+  title: Relation-First Mathematics
+  output-file: Relations
+  author: Relation-First contributors
+  repo-url: https://github.com/cenzwong/Relation-First-Mathematics
+  repo-branch: main
+  repo-subdir: book
+  repo-actions: [edit, issue]
+  search: true
+  navbar:
+    left:
+      - text: Home
+        href: index.qmd
+      - text: Visual Guide
+        href: guide.qmd
+      - text: Textbook
+        href: foundations.qmd
+      - text: Playground
+        href: playground.qmd
+      - text: Research
+        href: research.qmd
+      - text: GitHub
+        href: https://github.com/cenzwong/Relation-First-Mathematics
+  chapters:
+    - index.qmd
+    - guide.qmd
+    - part: Arrow algebra
+      chapters: [foundations.qmd, paths.qmd, origins.qmd]
+    - part: Practice
+      chapters: [playground.qmd, exercises.qmd, api.qmd]
+    - research.qmd
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: assets/style.css
+    include-after-body: assets/module.html
+    code-copy: true
+  typst:
+    toc: true

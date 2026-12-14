@@ -1,0 +1,57 @@
+# Reversing and shortening paths {#sec-paths}
+
+Given the functions in @sec-found, learn to check two things before changing a path. Does it keep its values? Does it still admit exactly the same inputs?
+
+## Undo the last step first
+
+For $(3(x+2))^2+7=88$, cover everything before the last addition. The covered part must be 81. Repeat this trick from right to left.
+
+| Forward arrow | Why undo it this way? | Backward calculation |
+|---|---|---|
+| $A_7$ | Remove seven | $88-7=81$ |
+| $E_2$ | Recover a positive base | $\sqrt{81}=9$ |
+| $M_3$ | Divide into thirds | $9/3=3$ |
+| $A_2$ | Remove two | $3-2=1$ |
+
+The forward picture and the inverse read in opposite directions.
+
+~~~text
+1  -- A2 --> 3 -- M3 --> 9 -- E2 --> 81 -- A7 --> 88
+1  <- A-2 -- 3 <- M⅓ -- 9 <- E½ -- 81 <- A-7 -- 88
+~~~
+
+The E arrow requires $3(x+2)>0$, or $x>-2$. For ordinary squaring over all reals, the second branch runs from 81 to $-9$, then $-3$, then $-5$. Both 1 and $-5$ satisfy the original polynomial equation. Only 1 satisfies this path.
+
+**Proof (thm-reverse).** Flip replaces an A parameter by its negative and M or E by its reciprocal. The last two require a nonzero parameter. Applying a step and its flip adds zero, multiplies by one or raises a positive value to power one. Thus the last step cancels against its flip. Repeating on the shorter prefix proves reversal by induction, with the empty list as base case. The inverse starts on the image of the forward path.
+
+## Rewrite two neighbours
+
+Connect joins paths at a common endpoint. Merge replaces two consecutive steps in one family by one. Split reads that equality backwards. For example split $M_{12}$ into $M_3 M_4$ to expose a factor four. Cancel removes an inverse pair while retaining its domain. Cross exchanges unlike neighbours with adjusted parameters.
+
+| First then second | $A_q$ | $M_q$ | $E_q$ |
+|---|---|---|---|
+| $A_p$ | $A_{p+q}$ | $M_q A_{pq}$ | — |
+| $M_p$ | $A_{q/p} M_p$ | $M_{pq}$ | $E_q M_{p^q}$ |
+| $E_p$ | — | $M_{q^{1/p}} E_p$ | $E_{pq}$ |
+
+**Proof (thm-cross).** The diagonal follows from associativity of addition and multiplication and $p q\ln x=q\ln(x^p)$ for $x>0$. For AM, distribute $q$ across $(x+p)q=xq+pq$. Reading backwards needs a nonzero multiplier to recover the shift. For ME, take $p>0$ so that $xp>0$ exactly when $x>0$. Then $(xp)^q=x^qp^q$ by adding logs. The reverse crossing EM needs $q>0$ and $p\ne0$ to recover the multiplier. A dash means no general rule supplied. Blindly swapping fails since $(2+1)^2=9$ but $2^2+1=5$.
+
+## Five steps to one
+
+The expression $(3(x+2)-6)^2/9$ requires $x>0$ in this model. Read each row as a new way to compute the same output.
+
+| Move | New path | Why |
+|---|---|---|
+| Start | $A_2 M_3 A_{-6} E_2 M_{1/9}$ | Parse inside out |
+| Cross | $M_3 A_6 A_{-6} E_2 M_{1/9}$ | Triple the shift |
+| Cancel | $M_3 E_2 M_{1/9}$ | Six minus six |
+| Cross | $E_2 M_9 M_{1/9}$ | Square the scale |
+| Cancel | $E_2$ | Nine ninths |
+
+<div class="rewrite"></div>
+
+**Check.** Can you replace $E_2 E_{1/2}$ by an unrestricted identity? No. Even though the values agree on positive inputs, zero would become admissible.
+
+## Swapping corners
+
+Exchanging $b,p$ preserves A and M by commutativity. It changes E in general since $2^3=8$ and $3^2=9$. To exchange parameter and result, hold the old result $a$ fixed and ask what parameter goes with a new input $x$. For A, $M_{-1}A_a$ yields $a-x$. For M, $E_{-1}M_a$ yields $a/x$ only for positive $x$ under our E convention. At negative $x$ ordinary division still works but that decomposition fails. Use logarithms directly for the E parameter.

@@ -1,0 +1,32 @@
+# Exercises and solutions
+
+Cover the answers and give a reason for each operation before doing the arithmetic. Use the [playground](playground.qmd) to check a second input for each rewrite.
+
+## Find a corner
+
+| Record $(R,b,p,a)$ | Reason | Answer |
+|---|---|---|
+| $(A,7,5,?)$ | Add five to seven | 12 |
+| $(M,?,4,28)$ | Divide 28 by four | 7 |
+| $(E,3,?,81)$ | Four factors of three | 4 |
+| $(E,64,1/3,?)$ | Which positive cube gives 64? | 4 |
+
+## Shorten each route
+
+| Path | Calculation | Reduced path |
+|---|---|---|
+| $A_3 A_5 A_{-2}$ | $3+5-2=6$ | $A_6$ |
+| $M_2 M_5 M_{1/2}$ | $2(5)/2=5$ | $M_5$ |
+| $E_3 E_4 E_{1/6}$ | $3(4)/6=2$ | $E_2$ |
+| $A_4 M_3 A_{-12}$ | $4(3)-12=0$ | $M_3$ |
+| $A_5 M_4 A_{-20}$ | $5(4)-20=0$ | $M_4$ |
+| $M_2 E_3 M_{1/8}$ | $2^3/8=1$ | $E_3$ |
+| $A_2 M_3 A_4 M_2$ | $(2(3)+4)2=20$ | $M_6 A_{20}$ |
+
+Retain positive starts in both rows containing E.
+
+## Work backwards
+
+Solve $3(2x+5)-4=29$. Add four to 29, divide 33 by three, subtract five from eleven and halve six. Thus $x=3$. Check by reading the last row of the playground table forwards.
+
+Find $\log_8 64$, $\log_9 27$ and $\log_{25}125$. Use origins two, three and five respectively. Divide the final exponent by the first to obtain $6/3=2$, $3/2$ and $3/2$.

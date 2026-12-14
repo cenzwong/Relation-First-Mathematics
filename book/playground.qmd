@@ -1,0 +1,22 @@
+# Path playground
+
+In the [online playground](https://cenzwong.github.io/Relation-First-Mathematics/playground.html), choose a starting number and write space-separated arrows such as **A2 M3 E2 A7**. Each letter names a family and the signed decimal after it supplies the top corner. Use Play or Step to reveal each right corner. That value becomes the next left corner. Reverse starts at the computed end and flips the arrows in reverse order. Reset restores the chosen example.
+
+<div class="path-lab"></div>
+
+| Example | Start | Intermediate values | End |
+|---|---:|---|---:|
+| Reverse a square | 1 | 3, 9, 81 | 88 |
+| Cross and cancel | 2 | 4, 12, 6, 36 | 4 |
+| Common origin | 8 | 2 | 4096 |
+| Affine shortcut | 2 | 6, 12, 13, 39 | 44 |
+| Solve a linear equation | 3 | 6, 11, 33 | 29 |
+
+## Experiments
+
+1. Set the first example to start at $-2$. The multiply step produces zero. The following E step requires a positive base. Compare the two branches in @sec-paths.
+2. In the second example replace the entire path by E2. Try both paths with a starting value of five. Both end at 25. The proof in @sec-paths covers every positive start.
+3. In the third example predict the result of E4. It matches the longer route by @sec-origin. The decimal approximation to one third can cause small rounding errors.
+4. Replace M3 by M0 in the first path. The next power fails. Try M0 alone. It runs forward but Reverse cannot choose a unique predecessor.
+
+For a single unknown, use the [editable triangle](guide.qmd). The diagrams round to eight significant digits. Intermediate calculations retain machine precision. Use small values and check delicate cancellations by hand.

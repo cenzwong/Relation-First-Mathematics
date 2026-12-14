@@ -1,0 +1,33 @@
+# What a triangle means {#sec-found}
+
+After the visual guide, the next question is whether two known corners always determine the third. Imagine splitting a bill among zero people. A formula for division alone cannot tell us whether a solution exists.
+
+## Definition • def-triangle
+
+A triangle is an ordered record $(R,b,p,a)$ satisfying one row below. Read $b$ at lower left, $p$ at the apex and $a$ at lower right. Equality requires all four fields to agree. The linear spelling $b \xrightarrow[R]{p} a$ records exactly those fields in reading order. Thus flattening and restoring the triangle loses no information.
+
+| Family | Inputs $(b,p)$ | Result $a$ | Recover $b$ | Recover $p$ |
+|---|---|---|---|---|
+| A | real pair | $b+p$ | $a-p$ | $a-b$ |
+| M | real pair | $bp$ | $a/p$ | $a/b$ |
+| E | $b>0$, real $p$ | $b^p$ | $a^{1/p}$ | $\ln a/\ln b$ |
+
+A and M return real values. E returns positive reals and means $\exp(p\ln b)$. All divisions require nonzero divisors. To prove the E row, take natural logarithms of both positive sides. The equation becomes $\ln a=p\ln b$. Divide by the known factor and exponentiate if solving for the base. Subtraction and division similarly undo A and M by the field laws.
+
+## When a corner cannot be recovered
+
+A known zero factor forces an M product of zero. Every real missing factor works for that product and none works for another. For E, a zero exponent or a unit base forces result one. At that result every allowed value of the other input works. Otherwise none does. Our solver rejects both kinds of ambiguity.
+
+| Try | Verdict | Reason |
+|---|---|---|
+| $M(0,?,0)$ | many | every multiplier erases to zero |
+| $E(1,?,2)$ | none | powers of one stay one |
+| $E(?,2,9)$ | 3 | only positive bases enter E |
+
+**Check.** Does $E(-3,2,9)$ belong here? Ordinary integer powers give the displayed result, but this record violates the base restriction. Extending that domain would change the inverse problem.
+
+## From records to functions
+
+Fixing $R,p$ gives an arrow. A and M are closed on the reals and E on positive reals. M is linear by distributivity and compatibility with scalar multiplication. A with nonzero shift moves zero, so is affine and nonlinear. Even on positive arguments squaring fails additivity since $(1+1)^2=4$ while $1^2+1^2=2$.
+
+A path is a finite list, evaluated left to right wherever **every** step is defined. The empty path is identity. Structural equality compares lists. Functional equality compares domains and all values there. Concatenation is associative because both groupings demand the same successive inputs and apply the same functions. An E step after a shift may narrow the domain. Always retain this restriction through reductions.

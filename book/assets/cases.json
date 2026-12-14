@@ -1,0 +1,44 @@
+{
+  "domain": "real, E positive base and result",
+  "tolerance": 1e-10,
+  "triangles": [
+    { "r": "A", "b": 2, "p": 3, "a": 5 },
+    { "r": "M", "b": 2, "p": 3, "a": 6 },
+    { "r": "E", "b": 2, "p": 3, "a": 8 },
+    { "r": "E", "b": 2, "p": 9, "a": 512 },
+    { "r": "E", "b": 4, "p": -1, "a": 0.25 },
+    { "r": "M", "b": -4, "p": 2, "a": -8 }
+  ],
+  "paths": [
+    {
+      "name": "Reverse a square",
+      "x": 1,
+      "steps": "A2 M3 E2 A7",
+      "values": [3, 9, 81, 88]
+    },
+    {
+      "name": "Cross and cancel",
+      "x": 2,
+      "steps": "A2 M3 A-6 E2 M0.1111111111111111",
+      "values": [4, 12, 6, 36, 4]
+    },
+    {
+      "name": "Common origin",
+      "x": 8,
+      "steps": "E0.3333333333333333 E12",
+      "values": [2, 4096]
+    },
+    {
+      "name": "Affine shortcut",
+      "x": 2,
+      "steps": "A4 M2 A1 M3 A5",
+      "values": [6, 12, 13, 39, 44]
+    },
+    {
+      "name": "Solve a linear equation",
+      "x": 3,
+      "steps": "M2 A5 M3 A-4",
+      "values": [6, 11, 33, 29]
+    }
+  ]
+}

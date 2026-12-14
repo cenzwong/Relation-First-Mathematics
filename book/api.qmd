@@ -1,0 +1,40 @@
+# Computing with arrows
+
+After @sec-paths, use a trace to see where two calculations first differ. Install the local project with `uv sync --locked` and run the following in its Python environment.
+
+~~~python
+from relation_first import Arrow, Triangle, evaluate, reverse, resolve
+
+path = (Arrow("A", 2), Arrow("M", 3), Arrow("E", 2), Arrow("A", 7))
+trace = []
+assert evaluate(1, *path, trace=trace) == 88
+assert [step.a for step in trace] == [3, 9, 81, 88]
+assert evaluate(88, *reverse(*path)) == 1
+assert resolve("E", p=3, a=8) == Triangle("E", 2, 3)
+~~~
+
+| Interface | Meaning |
+|---|---|
+| Triangle(r,b,p) | Immutable record with derived result a |
+| diagram() | Convert a triangle to fields for the SVG renderer |
+| resolve(r,...) | Supply exactly two named corners b, p, a |
+| Arrow(r,p)(x) | Evaluate one fixed-parameter function |
+| flip(), merge(other), cross(other) | Return a new inverse, merged arrow or exchanged pair |
+| evaluate(x, *path) | Walk arrows, optionally append records to trace |
+| reverse(*path) | Return a tuple of inverse steps |
+
+Equality compares stored fields exactly. For approximate answers use math.isclose. Invalid domains raise ValueError and extreme values can cause OverflowError, underflow or rounding. Inverse reconstruction uses a relative tolerance of $10^{-10}$. An error may leave a valid prefix in a supplied trace. These numerical routines cannot certify symbolic equality.
+
+## Cost of repeated work
+
+For $3(2(x+4)+1)+5$, distribute to get $6x+32$. The original uses three additions and two multiplications. The shortened form uses one of each.
+
+| Inputs | Original operations | After simplification |
+|---:|---:|---:|
+| 1 | 5 | 2 |
+| 10 | 50 | 20 |
+| 1000 | 5000 | 2000 |
+
+For a path of length $n$, assuming constant cost per machine operation, evaluation takes linear time and constant extra storage without tracing. Saving all corners takes linear storage. Counting operations omits the cost of finding and checking the rewrite. Ordinary algebra gives the same shortcut.
+
+**Check.** What happens if you round between steps? Algebraically equivalent paths can disagree. At $10^{16}$ in binary64, adding one and then subtracting $10^{16}$ gives zero under round-to-nearest-even. Subtracting first and adding one gives one.

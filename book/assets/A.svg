@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" aria-label="A relation, first addend 2, second addend 3, sum 5" font-family="Georgia,serif" text-anchor="middle">
+ <path d="M190 226L300 55L410 226Z" fill="#edf2ff" stroke="#123de2" stroke-width="3"/>
+ <text x="300" y="167" font-size="40" font-style="italic" fill="#0a1536">A</text>
+ <g  transform="translate(190 226)">
+ <rect class="" x="-25" width="50" y="-25" height="50" rx="25" fill="white" stroke="#123de2" stroke-width="3"/>
+ <text font-size="32" fill="#123de2" y="10">2</text>
+ <text class="role-label" font-style="italic" y="51" font-size="24" fill="#0a1536">first addend</text></g><g  transform="translate(300 55)">
+ <rect class="" x="-25" width="50" y="-25" height="50" rx="25" fill="white" stroke="#123de2" stroke-width="3"/>
+ <text font-size="32" fill="#123de2" y="10">3</text>
+ <text class="role-label" font-style="italic" y="-35" font-size="24" fill="#0a1536">second addend</text></g><g  transform="translate(410 226)">
+ <rect class="chosen" x="-25" width="50" y="-25" height="50" rx="25" fill="#123de2" stroke="#123de2" stroke-width="3"/>
+ <text font-size="32" fill="white" y="10">5</text>
+ <text class="role-label" font-style="italic" y="51" font-size="24" fill="#0a1536">sum</text></g></svg>

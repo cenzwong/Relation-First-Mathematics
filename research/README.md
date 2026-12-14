@@ -1,0 +1,3 @@
+# Review ledger
+
+[Registry](registry.json) uses stable IDs. Definition denotes a convention, established means supported by existing mathematics, proven means a general argument is supplied, formally verified requires a proof assistant, experimental denotes observations, conjecture awaits proof, open problem records an unresolved question, refuted includes a counterexample. Review status is independent. Record reviewer, date, scope, commit and evidence before changing it. The [bibliography and comparison](../book/research.qmd) identify the prior notation. See [measurements](../benchmarks/summary.md) and [reproduction protocol](../benchmarks/README.md).

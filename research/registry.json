@@ -1,0 +1,149 @@
+[
+  {
+    "id": "def-triangle",
+    "title": "Triangle records",
+    "type": "def",
+    "mathematical_status": "Definition",
+    "review_status": "Awaiting independent review",
+    "statement": "A, M and E store a=b+p, bp and b^p respectively.",
+    "assumptions": "Real b,p. Positive base for E.",
+    "dependencies": [],
+    "references": [
+      "book/research.qmd",
+      "book/foundations.qmd"
+    ],
+    "proof_location": "book/foundations.qmd",
+    "implementation_location": "src/relation_first/__init__.py",
+    "test_location": "tests/test_math.py",
+    "counterexamples": [],
+    "open_questions": []
+  },
+  {
+    "id": "thm-reverse",
+    "title": "Reversal",
+    "type": "thm",
+    "mathematical_status": "Proven",
+    "review_status": "Awaiting independent review",
+    "statement": "Reverse the order and flip each step to invert the composite.",
+    "assumptions": "Nonzero M and E parameters. Begin in the path image.",
+    "dependencies": [
+      "def-triangle"
+    ],
+    "references": [
+      "book/research.qmd",
+      "book/foundations.qmd"
+    ],
+    "proof_location": "book/paths.qmd",
+    "implementation_location": "src/relation_first/__init__.py",
+    "test_location": "tests/test_math.py",
+    "counterexamples": [],
+    "open_questions": []
+  },
+  {
+    "id": "thm-cross",
+    "title": "Crossings",
+    "type": "thm",
+    "mathematical_status": "Proven",
+    "review_status": "Awaiting independent review",
+    "statement": "A(p)M(q)=M(q)A(pq) and M(p)E(q)=E(q)M(p^q).",
+    "assumptions": "Real shifts and scales for AM. Positive multiplier and input for ME.",
+    "dependencies": [
+      "def-triangle"
+    ],
+    "references": [
+      "book/research.qmd",
+      "book/foundations.qmd"
+    ],
+    "proof_location": "book/paths.qmd",
+    "implementation_location": "src/relation_first/__init__.py",
+    "test_location": "tests/test_math.py",
+    "counterexamples": [],
+    "open_questions": []
+  },
+  {
+    "id": "thm-origin",
+    "title": "Shared source",
+    "type": "thm",
+    "mathematical_status": "Proven",
+    "review_status": "Awaiting independent review",
+    "statement": "The exponent taking x^p to x^q is q/p.",
+    "assumptions": "Positive x other than 1, nonzero p.",
+    "dependencies": [
+      "def-triangle"
+    ],
+    "references": [
+      "book/research.qmd",
+      "book/foundations.qmd"
+    ],
+    "proof_location": "book/origins.qmd",
+    "implementation_location": "src/relation_first/__init__.py",
+    "test_location": "tests/test_math.py",
+    "counterexamples": [],
+    "open_questions": []
+  },
+  {
+    "id": "claim-square",
+    "title": "Unique unrestricted square inverse",
+    "type": "claim",
+    "mathematical_status": "Refuted",
+    "review_status": "Awaiting independent review",
+    "statement": "Real squaring has a unique inverse at nine.",
+    "assumptions": "All real inputs.",
+    "dependencies": [],
+    "references": [
+      "book/research.qmd",
+      "book/foundations.qmd"
+    ],
+    "proof_location": "book/paths.qmd",
+    "implementation_location": null,
+    "test_location": "tests/test_math.py",
+    "counterexamples": [
+      "Both -3 and 3 square to 9."
+    ],
+    "open_questions": []
+  },
+  {
+    "id": "exp-affine",
+    "title": "Timing",
+    "type": "exp",
+    "mathematical_status": "Experimental",
+    "review_status": "Awaiting independent review",
+    "statement": "Reduced direct evaluation was fastest in the sampled medians.",
+    "assumptions": "Protocol in benchmarks/README.md.",
+    "dependencies": [
+      "thm-cross"
+    ],
+    "references": [
+      "book/research.qmd",
+      "book/foundations.qmd"
+    ],
+    "proof_location": null,
+    "implementation_location": "benchmarks/affine.py",
+    "test_location": "benchmarks/raw.json",
+    "counterexamples": [],
+    "open_questions": []
+  },
+  {
+    "id": "open-learning",
+    "title": "Educational transfer",
+    "type": "open",
+    "mathematical_status": "Open problem",
+    "review_status": "Awaiting independent review",
+    "statement": "Compare delayed accuracy after equal teaching time.",
+    "assumptions": "Random assignment and appropriate study review.",
+    "dependencies": [
+      "def-triangle"
+    ],
+    "references": [
+      "book/research.qmd",
+      "book/foundations.qmd"
+    ],
+    "proof_location": null,
+    "implementation_location": null,
+    "test_location": null,
+    "counterexamples": [],
+    "open_questions": [
+      "Does comparison with arrows improve inverse reasoning on unseen problems?"
+    ]
+  }
+]
