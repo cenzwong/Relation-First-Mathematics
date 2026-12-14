@@ -49,6 +49,15 @@ with (
     links = []
     for f in sorted(root.glob("*.html")):
         page.goto(url + f.name)
+        for diagram in {
+            "origins": ["origin"],
+            "ame-design": ["parameter", "powers"],
+            "paths": ["reversal"],
+            "computation": ["cancel", "composition", "compiler"],
+        }.get(f.stem, []):
+            image = page.locator(f'img[src="assets/{diagram}.svg"]')
+            assert image.get_attribute("alt"), diagram
+            image.evaluate("img => img.decode()")
         ids[f.name] = page.locator("[id]").evaluate_all("els=>els.map(e=>e.id)")
         for href in page.locator(
             "a[href],img[src],script[src],link[href]"

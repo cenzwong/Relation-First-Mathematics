@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 344" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="600">
+<title>Recover the exponent and undo its input path</title>
+<rect width="640" height="344" rx="16" fill="#f4f7ff"/>
+<path d="M320 48L226 158H414Z" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="320" y="34.5" fill="#123de2" font-size="25">p = 9</text>
+<text x="320" y="127.88" fill="#123de2" font-size="32">E</text>
+<text x="199" y="165.48" fill="#0a1536" font-size="22">2</text>
+<text x="450" y="165.48" fill="#0a1536" font-size="22">512</text>
+<text x="60" y="239.84" fill="#0a1536" font-size="26">x</text>
+<path d="M87 231H293m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="190" y="211.8" fill="#123de2" font-size="20">M2</text>
+<text x="320" y="239.84" fill="#0a1536" font-size="26">u</text>
+<path d="M347 231H553m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="450" y="211.8" fill="#123de2" font-size="20">A1</text>
+<text x="580" y="239.84" fill="#0a1536" font-size="26">p</text>
+<text x="60" y="315.84" fill="#0a1536" font-size="26">4</text>
+<path d="M293 307H87m10 -6l-10 6l10 6" stroke="#006958" stroke-width="2.5" fill="none"/>
+<text x="190" y="287.8" fill="#006958" font-size="20">M(½)</text>
+<text x="320" y="315.84" fill="#0a1536" font-size="26">8</text>
+<path d="M553 307H347m10 -6l-10 6l10 6" stroke="#006958" stroke-width="2.5" fill="none"/>
+<text x="450" y="287.8" fill="#006958" font-size="20">A(−1)</text>
+<text x="580" y="315.84" fill="#0a1536" font-size="26">9</text>
+</svg>

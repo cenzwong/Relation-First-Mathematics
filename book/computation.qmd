@@ -132,13 +132,7 @@ $$
 
 Read the path in execution order:
 
-~~~text
-x -> A2 -> M3 -> A-6 -> E2 -> M(1/9) -> y
-                         |
-                 Cross and Cancel
-                         v
-x --------------------> E2 -----------> y
-~~~
+![](assets/cancel.svg){width=100% fig-alt="Cross and cancel A2, M3, A(−6), E2 and M(1/9) to leave E2."}
 
 Crossing and cancellation turn five arithmetic operations into one on the original domain $x>0$. Conventional algebra and modern compilers can perform related transformations. The research question is whether a small, typed AME intermediate representation (IR) can organise such rewrites in a useful, reusable way.
 
@@ -174,15 +168,7 @@ $$
 
 If coefficients are known independently of the recurrent state, the final state is determined by $T_n\cdots T_1$. Matrix multiplication is associative, so a balanced tree can compose neighbouring transformations without knowing the intermediate scalar states.
 
-~~~text
-T1   T2   T3   T4   T5   T6   T7   T8
- \   /     \   /     \   /     \   /
-  T2T1      T4T3      T6T5      T8T7
-      \     /             \     /
-      T4...T1             T8...T5
-              \           /
-                 T8...T1
-~~~
+![](assets/composition.svg){width=100% fig-alt="Eight transformations combine in pairs over three levels, preserving order."}
 
 For the final transformation, $n-1$ sequential composition levels become $\lceil\log_2 n\rceil$ balanced-tree levels, with $O(n)$ composition work. A work-efficient parallel prefix scan can additionally compute all intermediate states. The order of factors is preserved; associativity does not imply commutativity.
 
@@ -224,21 +210,7 @@ A matrix-compressed reversible path could help evaluate the forward map or inver
 
 ## A possible implementation architecture
 
-~~~text
-Expression or relation network
-          |
-Typed AME IR + domain and numeric semantics
-          |
-Local rewrites / equivalent representations
-          |
-Candidate block detection
-    |          |            |
- Affine     Projective    Power form
-    |          |            |
-Cost model: runtime, memory, accuracy, parallel depth
-          |
-Direct evaluation / guarded inverse / parallel scan
-~~~
+![](assets/compiler.svg){width=100% fig-alt="The compiler compares affine, projective and power forms before choosing an evaluation method."}
 
 The matrix is an optional lowering target. A compiler should be free to emit ordinary scalar operations when those are cheaper. General branching expressions need a graph representation rather than only a linear path.
 

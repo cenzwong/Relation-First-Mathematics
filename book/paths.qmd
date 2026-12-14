@@ -15,10 +15,7 @@ For $(3(x+2))^2+7=88$, cover everything before the last addition. The covered pa
 
 The forward picture and the inverse read in opposite directions.
 
-~~~text
-1  -- A2 --> 3 -- M3 --> 9 -- E2 --> 81 -- A7 --> 88
-1  <- A-2 -- 3 <- M⅓ -- 9 <- E½ -- 81 <- A-7 -- 88
-~~~
+![](assets/reversal.svg){width=100% fig-alt="Follow the upper arrows from 1 to 88 and the lower inverse arrows back to 1."}
 
 The E arrow requires $3(x+2)>0$, or $x>-2$. For ordinary squaring over all reals, the second branch runs from 81 to $-9$, then $-3$, then $-5$. Both 1 and $-5$ satisfy the original polynomial equation. Only 1 satisfies this path.
 

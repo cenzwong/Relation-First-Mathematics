@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="600">
+<title>Two routes from 2 to 4096</title>
+<rect width="640" height="200" rx="16" fill="#f4f7ff"/>
+<text x="70" y="94.88" fill="#0a1536" font-size="32">2</text>
+<text x="560" y="94.88" fill="#0a1536" font-size="32">4096</text>
+<path d="M100 84H493m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="310" y="56.84" fill="#123de2" font-size="26">E(12)</text>
+<path d="M70 111V155" stroke="#006958" stroke-width="2.5" fill="none"/>
+<path d="M70 155H270m-10 -6l10 6l-10 6" stroke="#006958" stroke-width="2.5" fill="none"/>
+<text x="310" y="165.88" fill="#0a1536" font-size="32">8</text>
+<text x="170" y="136.48" fill="#006958" font-size="22">E(3)</text>
+<path d="M350 155H560V114m-6 10l6 -10l6 10" stroke="#006958" stroke-width="2.5" fill="none"/>
+<text x="445" y="136.48" fill="#006958" font-size="22">E(?)</text>
+</svg>

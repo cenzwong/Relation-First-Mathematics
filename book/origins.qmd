@@ -2,13 +2,7 @@
 
 Use Merge from @sec-paths to find an exponent without expanding the powers. What power takes eight to 4096?
 
-~~~text
-          E12
-    2 ────────────→ 4096
-    │                 ↑
- E3 │                 │ E?
-    └─────→ 8 ────────┘
-~~~
+![](assets/origin.svg){width=100% fig-alt="From 2 to 4096 directly by E(12), or through 8 by E(3) and E(?)."}
 
 ## Two routes, one endpoint
 

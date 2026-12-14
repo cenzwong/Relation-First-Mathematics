@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 498" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="600">
+<title>Candidate selection and evaluation</title>
+<rect width="640" height="498" rx="16" fill="#f4f7ff"/>
+<text x="320" y="36.8" fill="#0a1536" font-size="20">Expression or relation network</text>
+<path d="M320 51V76m-6 -9l6 9l6 -9" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="320" y="104.8" fill="#0a1536" font-size="20">Typed AME IR with domain and numeric semantics</text>
+<path d="M320 119V144m-6 -9l6 9l6 -9" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="320" y="172.8" fill="#0a1536" font-size="20">Local rewrites and equivalent representations</text>
+<path d="M320 187V212m-6 -9l6 9l6 -9" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="320" y="240.8" fill="#0a1536" font-size="20">Candidate block detection</text>
+<path d="M320 255V270H110M320 270H530M110 350V368H530V350M320 350V368" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<path d="M110 270V299m-6 -9l6 9l6 -9" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="110" y="332.48" fill="#006958" font-size="22">Affine</text>
+<path d="M320 270V299m-6 -9l6 9l6 -9" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="320" y="332.48" fill="#006958" font-size="22">Projective</text>
+<path d="M530 270V299m-6 -9l6 9l6 -9" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="530" y="332.48" fill="#006958" font-size="22">Power form</text>
+<path d="M320 368V388m-6 -9l6 9l6 -9" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="320" y="416.46" fill="#0a1536" font-size="19">Cost model: runtime, memory, accuracy, parallel depth</text>
+<path d="M320 429V448m-6 -9l6 9l6 -9" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="320" y="477.8" fill="#123de2" font-size="20">Direct evaluation / guarded inverse / parallel scan</text>
+</svg>

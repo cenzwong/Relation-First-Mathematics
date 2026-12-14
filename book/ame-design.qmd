@@ -135,16 +135,7 @@ $$
 
 So $x=4$. The roles of base, exponent and result never changed. Numerical logarithms remain necessary when the missing exponent cannot be found by inspection.
 
-~~~text
-      p = 9
-      /   \
-     /  E  \
-    2 ----- 512
-
-    x -- M2 --> u -- A1 --> p
-
-    9 -- A(-1) --> 8 -- M(1/2) --> 4
-~~~
+![](assets/parameter.svg){width=100% fig-alt="The exponent of 2 giving 512 is 9. Undo A1 and M2 to recover 4."}
 
 A parameter connection need not be flattened into a horizontal chain. Resolve it, then continue along the path. This preserves the relation-first interpretation and avoids new orientation symbols.
 
@@ -194,12 +185,7 @@ $$
 
 Expand both endpoints from their common base, then join the arrows.
 
-~~~text
-                    E(12)
-       +------------------------------------+
-       |                                    v
-       2 ---- E(3) ----> 2^3 ---- E(?) ----> 2^12
-~~~
+![](assets/powers.svg){width=100% fig-alt="E(3) followed by E(?) takes 2 to the same power as E(12)."}
 
 The two paths have the same starting value and the same ending value. Merge the lower path and compare its parameter with the direct route:
 
