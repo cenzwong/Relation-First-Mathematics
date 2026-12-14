@@ -1,0 +1,259 @@
+# Matrix representations and computational applications {#sec-computation}
+
+The AME notation was introduced to make arithmetic relationships and their inverse directions easier to understand. A second question is whether the same representation can help a computer simplify or execute a calculation. This chapter explores established mathematical methods and related software, then proposes experiments for this project. It does not establish a new matrix algebra or claim a speed advantage over existing optimisers.
+
+## From arrows to matrices
+
+Recall that arrows are read in execution order: $A_p M_q$ means add $p$, then multiply by $q$. Matrices below act on column vectors, so a path with matrices $T_1,T_2$ is represented by $T_2T_1$, in reverse written order.
+
+### A and M: affine transformations
+
+Using homogeneous coordinates, store a scalar $x$ as the column $(x,1)^T$.
+
+$$
+T(A_p)=\begin{bmatrix}1&p\\0&1\end{bmatrix},
+\qquad T(M_p)=\begin{bmatrix}p&0\\0&1\end{bmatrix}.
+$$
+
+Each matrix produces the original scalar transformation. Multiplying any number of these matrices gives another affine matrix
+
+$$
+\begin{bmatrix}m&c\\0&1\end{bmatrix},
+\qquad y=mx+c.
+$$
+
+For example, the path $A_3 M_2 A_4 M_5 A_1$ becomes
+
+$$
+\begin{bmatrix}1&1\\0&1\end{bmatrix}
+\begin{bmatrix}5&0\\0&1\end{bmatrix}
+\begin{bmatrix}1&4\\0&1\end{bmatrix}
+\begin{bmatrix}2&0\\0&1\end{bmatrix}
+\begin{bmatrix}1&3\\0&1\end{bmatrix}
+=
+\begin{bmatrix}10&51\\0&1\end{bmatrix}.
+$$
+
+The resulting arrow path is $M_{10}A_{51}$, or simply $y=10x+51$. This is ordinary affine composition, widely used in geometry, graphics and robotics. A matrix is a convenient representation of the whole transformation, not necessarily the most efficient way to evaluate it.
+
+### A, M and reciprocal: fractional-linear transformations
+
+The reciprocal $E_{-1}$ maps a positive input to $1/x$. In projective coordinates it is represented by
+
+$$
+T(E_{-1})=\begin{bmatrix}0&1\\1&0\end{bmatrix}.
+$$
+
+Interpret a nonzero homogeneous pair $(u,v)$ with $v\ne0$ as the scalar $u/v$. Applying an arbitrary matrix then gives
+
+$$
+\begin{bmatrix}\alpha&\beta\\\gamma&\delta\end{bmatrix}
+\quad\longleftrightarrow\quad
+x\mapsto\frac{\alpha x+\beta}{\gamma x+\delta}.
+$$
+
+Composition corresponds to matrix multiplication. When the determinant is nonzero, the projective transformation is a Möbius transformation. A singular matrix can represent a degenerate map on part of the scalar domain but cannot be inverted.
+
+For instance, the two swapped orientations from @sec-paths need no additional primitive relations:
+
+| Transformation | AME path |
+|---|---|
+| $p-x$ | $M_{-1}A_p$ |
+| $p/x$ | $E_{-1}M_p$ |
+| $xp/(x+p)$ (harmonic addition) | $E_{-1}A_{1/p}E_{-1}$ |
+| $x+p-xp$ (probabilistic sum) | $M_{1-p}A_p$ |
+
+The harmonic path assumes positive $x,p$. The probabilistic interpretation assumes independent events with probabilities in $[0,1]$. The projective matrix for the reciprocal is also meaningful for negative $x$, but our introductory E relation has a positive-base domain. A compressed path must keep all original intermediate restrictions, even if the final rational formula is defined at additional points.
+
+### M and E: logarithmic coordinates
+
+A power $E_p(x)=x^p$ is generally not a fractional-linear transformation. Instead, take $X=\ln x$, for $x>0$. For positive multipliers $m$,
+
+$$
+M_m: X\mapsto X+\ln m,\qquad E_p: X\mapsto pX.
+$$
+
+Their matrices in logarithmic coordinates are
+
+$$
+T_{\log}(M_m)=\begin{bmatrix}1&\ln m\\0&1\end{bmatrix},
+\qquad
+T_{\log}(E_p)=\begin{bmatrix}p&0\\0&1\end{bmatrix}.
+$$
+
+Consequently, any such M/E path compresses to $X\mapsto rX+s$, or $x\mapsto e^s x^r$ in the original coordinates.
+
+For example, $M_3 E_2 M_{1/9}$ becomes
+
+$$
+\begin{bmatrix}1&-\ln9\\0&1\end{bmatrix}
+\begin{bmatrix}2&0\\0&1\end{bmatrix}
+\begin{bmatrix}1&\ln3\\0&1\end{bmatrix}
+=
+\begin{bmatrix}2&0\\0&1\end{bmatrix}.
+$$
+
+The result is simply $E_2$. A symbolic implementation can instead store the coefficients of $cx^r$ directly, avoiding numerical logarithms when no coordinate conversion is needed.
+
+This resembles the [logarithmic number system](https://en.wikipedia.org/wiki/Logarithmic_number_system), where multiplication becomes addition in a logarithmic encoding. Ordinary addition is harder in that encoding. A coordinate transformation is a choice, not a universal optimisation.
+
+### Which space should be used?
+
+| Family of paths | Representation | Scalar output |
+|---|---|---|
+| A, M | Ordinary affine matrix | $mx+c$ |
+| A, M, $E_{-1}$ | Projective matrix | $(\alpha x+\beta)/(\gamma x+\delta)$ |
+| M, E with positive states and multipliers | Log-space affine matrix | $cx^r$ |
+
+Matrices acting in different coordinate systems cannot simply be multiplied together. Conversion between spaces must be explicit.
+
+There is no claim that arbitrary AME paths have a fixed-size matrix representation. Repeated $A_1 E_2$ produces polynomials of degree $2^n$ after $n$ repetitions. Already $x^2$ cannot be represented by a fixed fractional-linear formula on an interval: cross multiplication would give a polynomial identity incompatible with a nondegenerate denominator. Higher-dimensional lifting approaches such as [Koopman invariant subspaces](https://pmc.ncbi.nlm.nih.gov/articles/PMC4769143/) and Carleman linearisation address related problems, but exact finite-dimensional closure is not guaranteed.
+
+## Related work in computer science
+
+| Existing approach | Connection to AME |
+|---|---|
+| [SICP, propagation of constraints](https://sicp.sourceacademy.org/chapters/3.3.5.html) | Adder and multiplier constraints have three terminals; information can propagate in different directions. |
+| [MLIR operation canonicalisation](https://mlir.llvm.org/docs/Canonicalization/) | Local, semantics-preserving rewrite patterns simplify intermediate representations. |
+| [OpenXLA HLO passes](https://openxla.org/xla/hlo_passes) | Algebraic simplification and other graph optimisation passes operate on machine-learning programs. |
+| [egg: equality saturation](https://www.mwillsey.com/papers/egg) | Represents equivalent expressions and enables cost-based extraction. |
+| [JAX associative scan](https://docs.jax.dev/en/latest/_autosummary/jax.lax.associative_scan.html) | Composes associative operations using parallel scans. |
+| [Apache Spark Catalyst](https://github.com/apache/spark/blob/master/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/optimizer/expressions.scala) | Rewrites expressions, including constant folding and arithmetic simplification. |
+
+These are established approaches, not implementations of this project's notation. The closest philosophical precedent is SICP: its adder and multiplier constraints can resolve a missing terminal rather than specifying one permanent direction of execution.
+
+## Application 1: computation graph optimisation
+
+Consider the existing example in @sec-paths:
+
+$$
+y=\frac{(3(x+2)-6)^2}{9}.
+$$
+
+Read the path in execution order:
+
+~~~text
+x -> A2 -> M3 -> A-6 -> E2 -> M(1/9) -> y
+                         |
+                 Cross and Cancel
+                         v
+x --------------------> E2 -----------> y
+~~~
+
+Crossing and cancellation turn five arithmetic operations into one on the original domain $x>0$. Conventional algebra and modern compilers can perform related transformations. The research question is whether a small, typed AME intermediate representation (IR) can organise such rewrites in a useful, reusable way.
+
+In real-number mathematics these transformations are exact. In floating-point programs they need not preserve rounding, overflow, underflow, signed zero, infinities or NaNs. A compiler must distinguish strict floating-point semantics from approximate or relaxed modes.
+
+## Application 2: neural-network operator fusion
+
+For compatible affine layers without an intervening nonlinear activation,
+
+$$
+h=W_1x+b_1,\quad y=W_2h+b_2,
+$$
+
+the composition becomes
+
+$$
+y=(W_2W_1)x+(W_2b_1+b_2).
+$$
+
+This is a vector generalisation of A/M composition, not the scalar AME definition itself. A production example of related affine folding is [PyTorch convolution and batch-normalisation fusion](https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.fusion.fuse_conv_bn_eval.html), used with fixed evaluation statistics.
+
+Fusion does not necessarily reduce cost: a pair of narrow or sparse matrices may be cheaper than their dense product. Nonlinear activations generally prevent simple affine composition. Kernel fusion, which can reduce memory traffic without algebraically collapsing operators, is a separate technique.
+
+## Application 3: parallel composition and recurrent computation
+
+Consider the recurrence
+
+$$
+x_t=a_t x_{t-1}+b_t,
+\qquad
+T_t=\begin{bmatrix}a_t&b_t\\0&1\end{bmatrix}.
+$$
+
+If coefficients are known independently of the recurrent state, the final state is determined by $T_n\cdots T_1$. Matrix multiplication is associative, so a balanced tree can compose neighbouring transformations without knowing the intermediate scalar states.
+
+~~~text
+T1   T2   T3   T4   T5   T6   T7   T8
+ \   /     \   /     \   /     \   /
+  T2T1      T4T3      T6T5      T8T7
+      \     /             \     /
+      T4...T1             T8...T5
+              \           /
+                 T8...T1
+~~~
+
+For the final transformation, $n-1$ sequential composition levels become $\lceil\log_2 n\rceil$ balanced-tree levels, with $O(n)$ composition work. A work-efficient parallel prefix scan can additionally compute all intermediate states. The order of factors is preserved; associativity does not imply commutativity.
+
+An affine pair $(a,b)$ is usually cheaper to compose than a dense matrix. In execution order the combination of $(a,b)$ followed by $(c,d)$ is $(ca,cb+d)$. This is the same associative operation.
+
+[JAX associative scan](https://docs.jax.dev/en/latest/_autosummary/jax.lax.associative_scan.html) and [S5 state-space layers](https://arxiv.org/abs/2208.04933) provide existing examples of associative computation in parallel. Actual speed depends on hardware, memory traffic, sequence length and composition overhead.
+
+A possible extension is the positive power recurrence
+
+$$
+x_t=m_t x_{t-1}^{p_t},\qquad
+\ln x_t=p_t\ln x_{t-1}+\ln m_t.
+$$
+
+With positive $x_0,m_t$ and independently available parameters, it becomes an affine scan in log coordinates. This follows directly from established logarithmic algebra; its practical value for particular workloads remains to be measured.
+
+## Application 4: data pipelines
+
+For a numeric column transformed repeatedly by $A_3M_2A_4M_5A_1$, replace the path by $M_{10}A_{51}$. For example:
+
+~~~python
+from pyspark.sql import functions as F
+
+result = df.withColumn("v", F.col("v") * 10 + 51)
+~~~
+
+Five scalar operations become two per row in the idealised arithmetic model. This is not evidence of faster Spark execution. Catalyst and code generation may already simplify the original expression, and nulls, decimal precision, casting, overflow and I/O can dominate the result. Compare optimised plans and actual execution, not only handwritten expressions.
+
+## Application 5: bidirectional relation graphs
+
+A conventional dataflow graph normally fixes a direction. In a relation graph the same constraint may be resolved towards an input, output or parameter, when enough information is known and a unique solution exists.
+
+For example, $M(b,p,a)$ can describe both a forward scaling and the inverse problem of finding the required scale. In a network of such relations, a resolved value may propagate into neighbouring constraints. SICP demonstrates this approach using arithmetic constraints.
+
+A matrix-compressed reversible path could help evaluate the forward map or invert it. However, compression must not erase internal parameter dependencies when these parameters are unknown. Branching, repeated variables, multiple solutions and cyclic constraints require additional solving techniques. A bidirectional graph is not the same as automatic differentiation: gradients describe local sensitivities, not generally inverse solutions.
+
+## A possible implementation architecture
+
+~~~text
+Expression or relation network
+          |
+Typed AME IR + domain and numeric semantics
+          |
+Local rewrites / equivalent representations
+          |
+Candidate block detection
+    |          |            |
+ Affine     Projective    Power form
+    |          |            |
+Cost model: runtime, memory, accuracy, parallel depth
+          |
+Direct evaluation / guarded inverse / parallel scan
+~~~
+
+The matrix is an optional lowering target. A compiler should be free to emit ordinary scalar operations when those are cheaper. General branching expressions need a graph representation rather than only a linear path.
+
+## Research agenda and evaluation
+
+The following questions are proposals, not implemented capabilities.
+
+- Can typed relation rules make a useful subset of graph rewriting easier to specify than conventional operator-specific patterns?
+- Can an optimiser select between affine, projective and power representations while preserving the original domain?
+- Can the same relation IR serve forward evaluation, inverse queries and parameter resolution without duplicating constraints?
+- When does an associative scan of transformed recurrences outperform sequential evaluation, including conversion and composition costs?
+
+Start with exact rational A/M and reciprocal tests, then positive M/E paths. Compare direct evaluation, conventional symbolic simplification, matrix/block compression and existing optimised compiler output. Report compilation cost separately from execution, include peak memory, numerical error, domain preservation and multiple input sizes. Use the existing [benchmark protocol](https://github.com/cenzwong/Relation-First-Mathematics/tree/main/benchmarks) as a starting point, not as evidence for the new claims.
+
+## Summary
+
+The mathematical machinery is established: affine and projective composition, logarithmic coordinate changes, constraint propagation and associative scans. The proposed contribution is to investigate how these can be organised around the same small set of relations that students manipulate by hand.
+
+For people, the goal is a more understandable calculation. For computers, it is a representation that is easier or cheaper to execute. These goals can support each other, but each needs independent evidence.
+
+No general AME optimiser, matrix backend, parallel scan implementation or empirical speed comparison is introduced by this chapter. The existing scalar library remains unchanged.
