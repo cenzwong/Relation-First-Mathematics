@@ -411,3 +411,7 @@ body:has(.hero) main {
     overflow-x: auto;
   }
 }
+main .math.display {
+  display: block;
+  overflow-x: auto;
+}

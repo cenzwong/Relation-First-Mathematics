@@ -204,10 +204,13 @@ With positive $x_0,m_t$ and independently available parameters, it becomes an af
 For a numeric column transformed repeatedly by $A_3M_2A_4M_5A_1$, replace the path by $M_{10}A_{51}$. For example:
 
 ~~~python
-from pyspark.sql import functions as F
-
-result = df.withColumn("v", F.col("v") * 10 + 51)
+values = [-3, 0, 2]
+original = [((v + 3) * 2 + 4) * 5 + 1 for v in values]
+reduced = [v * 10 + 51 for v in values]
+assert original == reduced == [21, 51, 71]
 ~~~
+
+In PySpark, given a DataFrame `df` with a numeric column `v` and `pyspark.sql.functions` imported as `F`, the reduced expression is `df.withColumn("v", F.col("v") * 10 + 51)`.
 
 Five scalar operations become two per row in the idealised arithmetic model. This is not evidence of faster Spark execution. Catalyst and code generation may already simplify the original expression, and nulls, decimal precision, casting, overflow and I/O can dominate the result. Compare optimised plans and actual execution, not only handwritten expressions.
 

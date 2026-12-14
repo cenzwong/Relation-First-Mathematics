@@ -109,6 +109,7 @@ with (
         page.set_viewport_size({"width": width, "height": 900})
         for name in ids:
             page.goto(url + name)
+            page.evaluate("window.MathJax?.startup?.promise")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (
                 width,
                 name,
