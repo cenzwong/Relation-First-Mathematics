@@ -1,0 +1,105 @@
+# Experimental extensions and discarded directions {#sec-extensions}
+
+This chapter records exploratory ideas discussed during development. None is required for the introductory AME system. Mathematical identities are separated from suggestions for future investigation; the current scalar library does not implement these extensions.
+
+## Harmonic addition
+
+Parallel E relations with a shared result lead to the parameter combination $p\oplus q=(1/p+1/q)^{-1}$. Define the candidate arrow
+
+$$
+H_p(x)=\frac{xp}{x+p}.
+$$
+
+It is harmonic addition, not the harmonic mean (which is twice this value for two positive numbers). For positive $x,p$ it is already an AME path:
+
+$$
+H_p=E_{-1}A_{1/p}E_{-1}.
+$$
+
+In reciprocal coordinates $X=1/x$, H adds $1/p$. Consequently
+
+$$
+H_pH_q=H_{p\oplus q},\qquad
+H_pM_q=M_qH_{pq},\qquad
+M_pH_q=H_{q/p}M_p
+$$
+
+for positive parameters and input. For example $H_3H_6=H_2$. More generally $1/R=\sum_i1/r_i$ describes parallel positive resistances. There is a natural signed rational extension of H with poles excluded. In that extension the inverse is $H_{-p}$ wherever defined, and the identity corresponds to reciprocal parameter zero (informally $p=\infty$). These statements do not give an unrestricted inverse in the original positive-base AME model.
+
+The proposed H matrix is projective:
+
+$$
+T(H_p)=\begin{bmatrix}p&0\\1&p\end{bmatrix}.
+$$
+
+It is another example of reusing existing arrows instead of adding a primitive.
+
+## A common coordinate viewpoint
+
+For suitable domains, the relation can be written as
+
+$$
+F(a)-F(b)=G(p).
+$$
+
+| Relation | $F(x)$ | $G(p)$ | Domain |
+|---|---|---|---|
+| A | $x$ | $p$ | real values |
+| M | $\ln x$ | $\ln p$ | positive states and parameters |
+| E | $\ln\ln x$ | $\ln p$ | states greater than one, positive parameters |
+| H | $1/x$ | $1/p$ | positive states and parameters |
+
+For E, $\ln a=p\ln b$; applying a second logarithm proves the row on the stated domain. This shows why each of these families has a parameter law equivalent to addition in suitable coordinates. It is not a common coordinate change that linearises every mixed AME path. In particular the E row does not apply when a state is below one or a parameter is negative, even though the original E relation can admit those cases.
+
+One can also transform the entire triangle:
+
+- Exponentiate all three A slots: $a=b+p$ implies $e^a=e^b e^p$, an M triangle.
+- Exponentiate the two M endpoints while keeping its parameter: $a=bp$ implies $e^a=(e^b)^p$, an E triangle.
+
+These are coordinate changes, not corner swaps. If a bijection $f$ changes coordinates, a function $T$ in the old coordinates becomes $f\circ T\circ f^{-1}$ in the new ones. In particular M and E are affine in log space as described in @sec-computation.
+
+## Other candidate relation families
+
+Several possible extensions were considered to test whether AME is a useful basis. Their meanings should not be conflated with the mathematical core.
+
+| Candidate | Fixed-parameter map | Context |
+|---|---|---|
+| H | $xp/(x+p)$ | reciprocal addition |
+| P | $x+p-xp$ | probability of a union of independent events |
+| V | $(x+p)/(1+xp)$ | addition of collinear velocities in units of light speed |
+| T | $(x+p)/(1-xp)$ | tangent addition |
+| X | $x\mathbin{\mathrm{xor}}p$ | bitwise XOR |
+| R | multiplication by $e^{ip}$ | planar rotation, parameter in radians |
+| G | $x\mapsto Px$ | matrix acting on a vector |
+
+P is already $M_{1-p}A_p$. H, P, V and T belong to the fractional-linear family where denominators are defined. V and T have matrices
+
+$$
+\begin{bmatrix}1&p\\p&1\end{bmatrix},
+\qquad
+\begin{bmatrix}1&p\\-p&1\end{bmatrix}.
+$$
+
+A compact family that includes A, V and T is
+
+$$
+U_{k,p}(x)=\frac{x+p}{1+kxp}.
+$$
+
+Here $k=0,1,-1$ respectively. Matrix composition gives the parameter $(p+q)/(1+kpq)$ when the denominator is nonzero and the intermediate steps are defined. The inverse uses $-p$ for nonsingular maps, but poles and domain restrictions must be carried through. On physical velocity states $|x|,|p|<1$, the V law is closed. Tangent values require care at poles and lose angle information modulo $\pi$. These are established addition laws reorganised as candidate arrows, not new physical laws.
+
+For X, parameter composition is XOR and every fixed mask is its own inverse. For R, angles add under composition; its real matrix is
+
+$$
+\begin{bmatrix}\cos p&-\sin p\\\sin p&\cos p\end{bmatrix}.
+$$
+
+Matrix multiplication derives the sine and cosine addition identities. But recognizing a fully expanded trigonometric expression as a rotation path may already require knowing the identity. Projection onto just sine or cosine is not generally invertible. This is an example of a rejected shortcut: do not claim an educational or calculation advantage merely because a familiar identity can be rewritten as arrows.
+
+The general G family is not commutative; matrix order matters. Reversal requires invertibility on the relevant domain. These vector-valued extensions differ from the introductory scalar AME relations.
+
+## Why these ideas remain optional
+
+A compact notation is useful only if the recognition and manipulation cost is lower than the alternatives. Adding an arrow for every existing formula would turn the system back into an operator catalogue. The design choice is therefore to keep A, M and E as the introductory core, use decompositions where convenient, and investigate additional families only when they demonstrate an advantage.
+
+Likewise, the universal fixed-size matrix, unrestricted E normal form, universal corner-flattening rule, and automatic recognition of arbitrary algebraic expressions were not established. They remain open research questions or rejected design directions, not promises of the system.
