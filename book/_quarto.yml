@@ -19,6 +19,8 @@ book:
         href: guide.qmd
       - text: Textbook
         href: foundations.qmd
+      - text: Core AME
+        href: ame-design.qmd
       - text: Playground
         href: playground.qmd
       - text: Research
@@ -29,7 +31,7 @@ book:
     - index.qmd
     - guide.qmd
     - part: Arrow algebra
-      chapters: [foundations.qmd, paths.qmd, origins.qmd]
+      chapters: [foundations.qmd, paths.qmd, origins.qmd, ame-design.qmd]
     - part: Practice
       chapters: [playground.qmd, exercises.qmd, api.qmd]
     - computation.qmd
