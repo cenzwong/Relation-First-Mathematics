@@ -39,3 +39,5 @@ A sequential power acts on the preceding result. A parallel product starts with 
 The first two follow by expanding the logarithm of each side. In the last row $p,q$ must be nonzero and $1/p+1/q$ must be nonzero. Multiply $b=a^{1/p}$ by $c=a^{1/q}$. Raising the product to $h=1/(1/p+1/q)$ restores $a$. If the reciprocals cancel, $bc=1$ and no unique exponent can be recovered.
 
 For example $2^6=4^3=64$. The bases multiply to eight. The reciprocals add to one half, so the combined exponent is two. Check $8^2=64$.
+
+See [E normal form and worked equations](ame-design.qmd) for nested powers, roots, common-base exponential equations and staged resolution of nested parameters.
