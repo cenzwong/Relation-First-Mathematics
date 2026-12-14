@@ -31,11 +31,11 @@ book:
     - index.qmd
     - guide.qmd
     - part: Arrow algebra
-      chapters: [foundations.qmd, paths.qmd, origins.qmd, ame-design.qmd]
+      chapters: [foundations.qmd, paths.qmd, origins.qmd, ame-design.qmd, handbook.qmd]
     - part: Practice
-      chapters: [playground.qmd, exercises.qmd, api.qmd]
-    - computation.qmd
-    - research.qmd
+      chapters: [playground.qmd, exercises.qmd, learning.qmd, api.qmd]
+    - part: Further research
+      chapters: [computation.qmd, extensions.qmd, research.qmd]
 format:
   html:
     theme:
