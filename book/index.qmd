@@ -47,6 +47,8 @@ Keep E's three original roles. Merge compatible powers and roots, or turn a loga
 
 [Explore the core AME rules, swap examples and E reduction →](ame-design.qmd)
 
+[Manipulation handbook](handbook.qmd) · [Learning through relationships](learning.qmd) · [Computational applications](computation.qmd) · [Experimental extensions](extensions.qmd)
+
 ## How to use this book {.unnumbered}
 
 Start with a triangle, then turn several triangles into a path. The [playground](playground.qmd) can run a path in either direction when the steps are reversible. The [Python API](api.qmd) lets you inspect each calculation.
