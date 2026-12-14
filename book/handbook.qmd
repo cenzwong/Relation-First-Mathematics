@@ -50,7 +50,7 @@ $$
 
 Merge the additions to $A_6$, reverse, and get $x=3$. Similarly, $7(2x+1)=35$ becomes $x\,M_2A_1M_7\,35$, giving $x=2$.
 
-For result swaps use the two-arrow decompositions in @sec-ame-design. E is intentionally not flattened through a base/exponent or result/exponent swap; it is resolved in place. Earlier candidate labels $E^b,E^a$, explicit port labels such as $E_{a\to p}$, and numeric ports 0/1/2 were explored and set aside in the core notation. They would describe legitimate directions, but impose additional notation.
+For result swaps use the two-arrow decompositions in @sec-ame-design. E is intentionally not flattened through a base/exponent or result/exponent swap; it is resolved in place. Earlier candidate labels $E^b,E^a$, explicit port labels such as $E_{a\to p}$, and numeric ports 0/1/2 were explored and set aside in the core notation. They would describe legitimate directions, but impose additional notation. For instance, the earlier alias $E^b_p(x)=p^x$ would have inverse $\\log_p x$, and $E^a_p(x)=\\log_x p$ would have inverse $p^{1/x}$ on suitable domains. The example of taking 512 to 9 with base two is therefore best expressed as resolving $2\\xrightarrow[E]{?}512$, not by naming another inverse operator.
 
 ### Shared relations and cancellation
 
