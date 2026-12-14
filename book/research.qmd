@@ -9,6 +9,8 @@ Composition is ordinary function composition written in execution order. Merge r
 [Bill Shillito’s reflected radical](https://www.solidangl.es/post/a-radical-new-look-for-logarithms) gives a different visual cue for the missing exponent. Here the location of the unknown carries that information. Both conventions express the ordinary logarithm with its usual restrictions.
 The [timing study](https://github.com/cenzwong/Relation-First-Mathematics/tree/main/benchmarks) compares repeated affine evaluations with and without simplification. The reduced direct expression took the least time at each sampled size. These measurements exclude the work of discovering the rewrite.
 
+For a detailed comparison with affine and projective matrices, logarithmic coordinates, compiler rewriting, associative scans and constraint propagation, see [Matrix representations and computational applications](computation.qmd).
+
 ## What remains open?
 
 No novelty, speed advantage or learning benefit is claimed. One experiment would assign learners randomly to conventional instruction or equal-time instruction comparing triangles with conventional notation. Measure delayed accuracy on unseen inverse problems, time including translation, and errors involving zero. Register outcomes and obtain appropriate review before collecting data. No such study has been run.
