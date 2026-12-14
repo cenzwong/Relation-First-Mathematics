@@ -50,7 +50,7 @@ $$
 
 Merge the additions to $A_6$, reverse, and get $x=3$. Similarly, $7(2x+1)=35$ becomes $x\,M_2A_1M_7\,35$, giving $x=2$.
 
-For result swaps use the two-arrow decompositions in @sec-ame-design. E is intentionally not flattened through a base/exponent or result/exponent swap; it is resolved in place. Earlier candidate labels $E^b,E^a$, explicit port labels such as $E_{a\to p}$, and numeric ports 0/1/2 were explored and set aside in the core notation. They would describe legitimate directions, but impose additional notation. For instance, the earlier alias $E^b_p(x)=p^x$ would have inverse $\\log_p x$, and $E^a_p(x)=\\log_x p$ would have inverse $p^{1/x}$ on suitable domains. The example of taking 512 to 9 with base two is therefore best expressed as resolving $2\\xrightarrow[E]{?}512$, not by naming another inverse operator.
+For result swaps use the two-arrow decompositions in @sec-ame-design. E is intentionally not flattened through a base/exponent or result/exponent swap; it is resolved in place. Earlier candidate labels $E^b,E^a$, explicit port labels such as $E_{a\to p}$, and numeric ports 0/1/2 were explored and set aside in the core notation. They would describe legitimate directions, but impose additional notation. For instance, the earlier alias $E^b_p(x)=p^x$ would have inverse $\log_p x$, and $E^a_p(x)=\log_x p$ would have inverse $p^{1/x}$ on suitable domains. The example of taking 512 to 9 with base two is therefore best expressed as resolving $2\xrightarrow[E]{?}512$, not by naming another inverse operator.
 
 ### Shared relations and cancellation
 
@@ -100,7 +100,7 @@ The old result-swap aliases also have useful consequences, even though they are 
 
 For the M rows use positive input and positive parameters so all intermediate reciprocal steps are defined. In particular each fixed result swap is self-inverse on its domain. All aliases expand to AME paths. For example $A^a_5A_3A^a_{10}A_2=A_4$.
 
-Packing A/M paths into $mx+c$, or positive M/E paths into $cx^r$, can shorten representation; see @sec-computation. No universal ordering of arbitrary A and E steps is supplied. Even though A/M and M/E crossings exist, $(x+1)^2$ generally cannot become a single power followed by a constant shift or vice versa.
+Packing A/M paths into $mx+c$, or positive M/E paths into $cx^r$, can shorten representation; see @sec-computation. No universal ordering of arbitrary A and E steps is supplied. Even though A/M and M/E crossings exist, $(x+1)^2$ cannot be rewritten as $x^2+c$ with a constant shift $c$ valid for all positive $x$.
 
 A shifted power is another derived block: $S_{h,p}=A_{-h}E_pA_h$ represents $(x-h)^p+h$ for $x>h$. Then $S_{h,p}S_{h,q}=S_{h,pq}$ by cancellation, provided the original domain is retained. Different centres cannot generally be merged by this rule.
 
