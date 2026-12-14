@@ -2,7 +2,7 @@
 
 ## What is established?
 
-The [Mathematics Stack Exchange discussion](https://math.stackexchange.com/questions/30046/alternative-notation-for-exponents-logs-and-roots) includes triangular notation for powers and inverse operations. [Grant Sanderson’s Triangle of Power](https://www.3blue1brown.com/lessons/triangle-of-power/) explores reading powers, roots and logarithms through a shared picture. [Lê Nguyên Hoang](https://www.science4all.org/article/the-triangle-of-power/) develops compositions of triangles. Our E picture uses the same underlying exponential equality. An arrow stores the family explicitly so we can also connect additive and multiplicative steps. This compact representation still needs domain information.
+The [Mathematics Stack Exchange discussion](https://math.stackexchange.com/questions/30046/alternative-notation-for-exponents-logs-and-roots) includes triangular notation for powers and inverse operations. [Grant Sanderson’s Triangle of Power](https://www.3blue1brown.com/lessons/triangle-of-power/) ([original video](https://www.youtube.com/watch?v=sULa9Lc4pck)) explores reading powers, roots and logarithms through a shared picture. [Lê Nguyên Hoang](https://www.science4all.org/article/the-triangle-of-power/) develops compositions of triangles. Our E picture uses the same underlying exponential equality. An arrow stores the family explicitly so we can also connect additive and multiplicative steps. This compact representation still needs domain information.
 
 Composition is ordinary function composition written in execution order. Merge resembles operation fusion and Cancel resembles elimination of redundant computation. These are analogies with compiler transformations. Floating-point rounding can invalidate a rewrite as a bit-for-bit program transformation.
 
@@ -16,6 +16,31 @@ For a detailed comparison with affine and projective matrices, logarithmic coord
 No novelty, speed advantage or learning benefit is claimed. One experiment would assign learners randomly to conventional instruction or equal-time instruction comparing triangles with conventional notation. Measure delayed accuracy on unseen inverse problems, time including translation, and errors involving zero. Register outcomes and obtain appropriate review before collecting data. No such study has been run.
 
 A repeated unknown such as $x^2+x$ needs access to the earlier input. A nested parameter such as $2^{3x+1}=128$ can instead be solved in stages. The outer triangle forces exponent seven. Reverse the inner path by subtracting one and dividing by three to get two. A general solver for branching constraints remains open in this project.
+
+## Conversation-to-book coverage index
+
+The following index records the development topics and where readers can find them. The original draft is preserved in the repository; the published chapters expand on it. Experimental ideas are not part of the required introductory notation.
+
+| Discussion topic | Chapter |
+|---|---|
+| Three relations, missing corners, domain and uniqueness | [Foundations](foundations.qmd), [visual guide](guide.qmd) |
+| Left-to-right chains, reverse order, mixed reduction table | [Paths](paths.qmd) |
+| Swap decomposition, E preservation, E normal form, logarithm drawing, common-base equations | [Core AME](ame-design.qmd) |
+| Select, Connect at all corners, Nest, Flatten, Share, Propagate, common cancellation, Sandwich, Pack, derived aliases | [Manipulation handbook](handbook.qmd) |
+| Common origin, parameter triangles, parallel merge and harmonic exponents | [Common origins](origins.qmd) |
+| Teaching philosophy, exercises, conventional comparison and trial proposal | [Learning](learning.qmd), [exercises](exercises.qmd) |
+| Arithmetic operation counts, numerical caveats and existing scalar API | [API](api.qmd) |
+| Affine, projective and log matrices, graph optimisation, fusion, scans and bidirectional solving | [Computational applications](computation.qmd) |
+| H, P, V, T, XOR, rotation, coordinate transformations, failed or deferred designs | [Experimental extensions](extensions.qmd) |
+
+## Foundational references
+
+- [Mathematics Stack Exchange: Alternative notation for exponents, logs and roots?](https://math.stackexchange.com/questions/30046/alternative-notation-for-exponents-logs-and-roots)
+- [Bill Shillito: A Radical New Look for Logarithms](https://www.solidangl.es/post/a-radical-new-look-for-logarithms)
+- [Grant Sanderson / 3Blue1Brown: Triangle of Power (video)](https://www.youtube.com/watch?v=sULa9Lc4pck)
+- [Lê Nguyên Hoang / Science4All: The Triangle of Power](https://www.science4all.org/article/the-triangle-of-power/)
+
+These are precedents, not claims of original discovery. The [learning chapter](learning.qmd) discusses the educational references and the [computation chapter](computation.qmd) links to related mathematical and computer-science work.
 
 ## Review
 
