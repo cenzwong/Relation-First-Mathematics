@@ -1,3 +1,7 @@
+# Unreleased
+
+- Added a computational applications chapter covering affine, projective and log-space matrix representations, prior art, graph optimisation, operator fusion, parallel scans and bidirectional relations. Proposed research only; no new runtime backend or benchmark claims.
+
 # 0.1.0 — initial edition
 
 - Defined positive-base AME arrows, explicit uniqueness conditions, domain-preserving reductions and reversal.
