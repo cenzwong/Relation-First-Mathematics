@@ -39,10 +39,9 @@ Some pairs give many answers or none. The [domain rules](foundations.qmd) explai
 
 The goal is to simplify relationships, not to invent a separate symbol for every direction. Two apparent new orientations are already paths made from A, M and E:
 
-$
+$$
 A^a_p=M_{-1}A_p,\qquad M^a_p=E_{-1}M_p.
-$
-
+$$
 Keep E's three original roles. Merge compatible powers and roots, or turn a logarithm into a simpler multiplication question by finding a common origin.
 
 [Explore the core AME rules, swap examples and E reduction →](ame-design.qmd)
