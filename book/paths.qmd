@@ -15,10 +15,7 @@ For $(3(x+2))^2+7=88$, cover everything before the last addition. The covered pa
 
 The forward picture and the inverse read in opposite directions.
 
-~~~text
-1  -- A2 --> 3 -- M3 --> 9 -- E2 --> 81 -- A7 --> 88
-1  <- A-2 -- 3 <- M⅓ -- 9 <- E½ -- 81 <- A-7 -- 88
-~~~
+![](assets/reversal.svg){width=100% fig-alt="Follow the upper arrows from 1 to 88 and the lower inverse arrows back to 1."}
 
 The E arrow requires $3(x+2)>0$, or $x>-2$. For ordinary squaring over all reals, the second branch runs from 81 to $-9$, then $-3$, then $-5$. Both 1 and $-5$ satisfy the original polynomial equation. Only 1 satisfies this path.
 
@@ -55,3 +52,5 @@ The expression $(3(x+2)-6)^2/9$ requires $x>0$ in this model. Read each row as a
 ## Swapping corners
 
 Exchanging $b,p$ preserves A and M by commutativity. It changes E in general since $2^3=8$ and $3^2=9$. To exchange parameter and result, hold the old result $a$ fixed and ask what parameter goes with a new input $x$. For A, $M_{-1}A_a$ yields $a-x$. For M, $E_{-1}M_a$ yields $a/x$ only for positive $x$ under our E convention. At negative $x$ ordinary division still works but that decomposition fails. Use logarithms directly for the E parameter.
+
+See [Three relations, not seven operators](ame-design.qmd) for the complete Swap table, worked A/M swap equations and the decision to preserve E's original roles.

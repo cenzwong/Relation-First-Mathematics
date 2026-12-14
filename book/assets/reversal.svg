@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 166" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="600">
+<title>Forward and inverse paths</title>
+<rect width="640" height="166" rx="16" fill="#f4f7ff"/>
+<text x="60" y="63.84" fill="#0a1536" font-size="26">1</text>
+<path d="M87 55H163m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="125" y="35.8" fill="#123de2" font-size="20">A2</text>
+<text x="190" y="63.84" fill="#0a1536" font-size="26">3</text>
+<path d="M217 55H293m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="255" y="35.8" fill="#123de2" font-size="20">M3</text>
+<text x="320" y="63.84" fill="#0a1536" font-size="26">9</text>
+<path d="M347 55H423m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="385" y="35.8" fill="#123de2" font-size="20">E2</text>
+<text x="450" y="63.84" fill="#0a1536" font-size="26">81</text>
+<path d="M477 55H553m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="515" y="35.8" fill="#123de2" font-size="20">A7</text>
+<text x="580" y="63.84" fill="#0a1536" font-size="26">88</text>
+<text x="60" y="143.84" fill="#0a1536" font-size="26">1</text>
+<path d="M163 135H87m10 -6l-10 6l10 6" stroke="#006958" stroke-width="2.5" fill="none"/>
+<text x="125" y="115.8" fill="#006958" font-size="20">A(−2)</text>
+<text x="190" y="143.84" fill="#0a1536" font-size="26">3</text>
+<path d="M293 135H217m10 -6l-10 6l10 6" stroke="#006958" stroke-width="2.5" fill="none"/>
+<text x="255" y="115.8" fill="#006958" font-size="20">M(⅓)</text>
+<text x="320" y="143.84" fill="#0a1536" font-size="26">9</text>
+<path d="M423 135H347m10 -6l-10 6l10 6" stroke="#006958" stroke-width="2.5" fill="none"/>
+<text x="385" y="115.8" fill="#006958" font-size="20">E(½)</text>
+<text x="450" y="143.84" fill="#0a1536" font-size="26">81</text>
+<path d="M553 135H477m10 -6l-10 6l10 6" stroke="#006958" stroke-width="2.5" fill="none"/>
+<text x="515" y="115.8" fill="#006958" font-size="20">A(−7)</text>
+<text x="580" y="143.84" fill="#0a1536" font-size="26">88</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 194" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="600">
+<title>Reduce five operations to squaring</title>
+<rect width="640" height="194" rx="16" fill="#f4f7ff"/>
+<text x="32" y="42.46" fill="#0a1536" font-size="19">x</text>
+<path d="M65 36H94m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="128" y="42.46" fill="#0a1536" font-size="19">A2</text>
+<path d="M161 36H190m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="224" y="42.46" fill="#0a1536" font-size="19">M3</text>
+<path d="M257 36H286m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="320" y="42.46" fill="#0a1536" font-size="19">A(−6)</text>
+<path d="M353 36H382m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="416" y="42.46" fill="#0a1536" font-size="19">E2</text>
+<path d="M449 36H470m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="512" y="42.46" fill="#0a1536" font-size="19">M(1/9)</text>
+<path d="M551 36H574m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="608" y="42.46" fill="#0a1536" font-size="19">y</text>
+<path d="M320 59V120m-6 -9l6 9l6 -9" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="450" y="98.14" fill="#006958" font-size="21">Cross and Cancel</text>
+<text x="32" y="162.48" fill="#0a1536" font-size="22">x</text>
+<path d="M60 155H283m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="320" y="163.84" fill="#123de2" font-size="26">E2</text>
+<path d="M357 155H580m-10 -6l10 6l-10 6" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="608" y="162.48" fill="#0a1536" font-size="22">y</text>
+</svg>

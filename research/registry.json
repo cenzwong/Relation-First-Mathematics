@@ -145,5 +145,118 @@
     "open_questions": [
       "Does comparison with arrows improve inverse reasoning on unseen problems?"
     ]
+  },
+  {
+    "id": "thm-swap",
+    "title": "AME swap decompositions",
+    "type": "thm",
+    "mathematical_status": "Proven",
+    "review_status": "Awaiting independent review",
+    "statement": "Additive output swap equals M(-1) A(p); multiplicative output swap equals E(-1) M(p).",
+    "assumptions": "Real additive inputs; positive input for E(-1) in multiplicative swap.",
+    "dependencies": [
+      "def-triangle"
+    ],
+    "references": [
+      "book/ame-design.qmd",
+      "book/research.qmd"
+    ],
+    "proof_location": "book/ame-design.qmd",
+    "implementation_location": null,
+    "test_location": null,
+    "counterexamples": [
+      "Negative reciprocal inputs are outside the introductory E domain."
+    ],
+    "open_questions": []
+  },
+  {
+    "id": "thm-coordinate",
+    "title": "Coordinate-specific compression",
+    "type": "thm",
+    "mathematical_status": "Proven",
+    "review_status": "Awaiting independent review",
+    "statement": "AM paths are affine; A/M/reciprocal paths are fractional-linear where defined; positive ME paths are affine in log coordinates.",
+    "assumptions": "Preserve all intermediate domains; positive ME multipliers; nonzero determinant for invertibility.",
+    "dependencies": [
+      "def-triangle"
+    ],
+    "references": [
+      "book/computation.qmd",
+      "book/research.qmd"
+    ],
+    "proof_location": "book/computation.qmd",
+    "implementation_location": null,
+    "test_location": null,
+    "counterexamples": [
+      "A fixed 2x2 projective matrix cannot represent x^2 on a positive interval."
+    ],
+    "open_questions": []
+  },
+  {
+    "id": "thm-scan",
+    "title": "Associative affine recurrence",
+    "type": "thm",
+    "mathematical_status": "Proven",
+    "review_status": "Awaiting independent review",
+    "statement": "Affine pairs compose associatively; known coefficient sequences admit a balanced reduction. Positive power recurrences transform to affine log-space recurrences.",
+    "assumptions": "Known state-independent coefficients; exact arithmetic; positive state and multipliers in log space.",
+    "dependencies": [
+      "def-triangle"
+    ],
+    "references": [
+      "book/computation.qmd",
+      "book/research.qmd"
+    ],
+    "proof_location": "book/computation.qmd",
+    "implementation_location": null,
+    "test_location": null,
+    "counterexamples": [],
+    "open_questions": []
+  },
+  {
+    "id": "open-ir",
+    "title": "Relation-based optimiser",
+    "type": "open",
+    "mathematical_status": "Open problem",
+    "review_status": "Awaiting independent review",
+    "statement": "Investigate domain-preserving block selection, forward and inverse queries, and actual cost against existing optimisers.",
+    "assumptions": "No new optimiser or matrix backend implemented.",
+    "dependencies": [
+      "def-triangle"
+    ],
+    "references": [
+      "book/computation.qmd",
+      "book/research.qmd"
+    ],
+    "proof_location": null,
+    "implementation_location": null,
+    "test_location": null,
+    "counterexamples": [],
+    "open_questions": [
+      "Does the proposed representation offer a measurable advantage over established methods?"
+    ]
+  },
+  {
+    "id": "open-extensions",
+    "title": "Optional relation families",
+    "type": "open",
+    "mathematical_status": "Open problem",
+    "review_status": "Awaiting independent review",
+    "statement": "Investigate whether harmonic and other candidate families provide useful shortcuts beyond the introductory AME notation.",
+    "assumptions": "Experimental definitions and restricted-domain identities only.",
+    "dependencies": [
+      "def-triangle"
+    ],
+    "references": [
+      "book/extensions.qmd",
+      "book/research.qmd"
+    ],
+    "proof_location": null,
+    "implementation_location": null,
+    "test_location": null,
+    "counterexamples": [],
+    "open_questions": [
+      "Does the proposed representation offer a measurable advantage over established methods?"
+    ]
   }
 ]

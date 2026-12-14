@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 296" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="600">
+<title>Balanced composition of eight transformations</title>
+<rect width="640" height="296" rx="16" fill="#f4f7ff"/>
+<text x="54" y="37.480000000000004" fill="#0a1536" font-size="22">T1</text>
+<text x="130" y="37.480000000000004" fill="#0a1536" font-size="22">T2</text>
+<text x="206" y="37.480000000000004" fill="#0a1536" font-size="22">T3</text>
+<text x="282" y="37.480000000000004" fill="#0a1536" font-size="22">T4</text>
+<text x="358" y="37.480000000000004" fill="#0a1536" font-size="22">T5</text>
+<text x="434" y="37.480000000000004" fill="#0a1536" font-size="22">T6</text>
+<text x="510" y="37.480000000000004" fill="#0a1536" font-size="22">T7</text>
+<text x="586" y="37.480000000000004" fill="#0a1536" font-size="22">T8</text>
+<path d="M54 50L92 88L130 50" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="92" y="115.48" fill="#006958" font-size="22">T2T1</text>
+<path d="M206 50L244 88L282 50" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="244" y="115.48" fill="#006958" font-size="22">T4T3</text>
+<path d="M358 50L396 88L434 50" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="396" y="115.48" fill="#006958" font-size="22">T6T5</text>
+<path d="M510 50L548 88L586 50" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="548" y="115.48" fill="#006958" font-size="22">T8T7</text>
+<path d="M92 128L168 166L244 128" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="168" y="193.48" fill="#006958" font-size="22">T4 … T1</text>
+<path d="M396 128L472 166L548 128" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="472" y="193.48" fill="#006958" font-size="22">T8 … T5</text>
+<path d="M168 206L320 244L472 206" stroke="#123de2" stroke-width="2.5" fill="none"/>
+<text x="320" y="271.48" fill="#006958" font-size="22">T8 … T1</text>
+</svg>

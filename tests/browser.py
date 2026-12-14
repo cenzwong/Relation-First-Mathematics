@@ -16,6 +16,11 @@ for chapter in [
     "Visual guide",
     "What a triangle means",
     "Common origins",
+    "Three relations, not seven operators",
+    "The manipulation handbook",
+    "Learning through relationships",
+    "Matrix representations and computational applications",
+    "Experimental extensions and discarded directions",
     "Path playground",
     "Exercises",
     "Computing with arrows",
@@ -44,6 +49,15 @@ with (
     links = []
     for f in sorted(root.glob("*.html")):
         page.goto(url + f.name)
+        for diagram in {
+            "origins": ["origin"],
+            "ame-design": ["parameter", "powers"],
+            "paths": ["reversal"],
+            "computation": ["cancel", "composition", "compiler"],
+        }.get(f.stem, []):
+            image = page.locator(f'img[src="assets/{diagram}.svg"]')
+            assert image.get_attribute("alt"), diagram
+            image.evaluate("img => img.decode()")
         ids[f.name] = page.locator("[id]").evaluate_all("els=>els.map(e=>e.id)")
         for href in page.locator(
             "a[href],img[src],script[src],link[href]"
@@ -104,6 +118,7 @@ with (
         page.set_viewport_size({"width": width, "height": 900})
         for name in ids:
             page.goto(url + name)
+            page.evaluate("window.MathJax?.startup?.promise")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (
                 width,
                 name,

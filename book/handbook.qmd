@@ -1,0 +1,119 @@
+# The manipulation handbook {#sec-handbook}
+
+The triangle was originally intended to make calculation easier, not to require drawing elaborate networks. Use a triangle to discover a relation, a horizontal arrow for routine calculation, and a small network only when a dependency genuinely requires it.
+
+## One relation, three positions
+
+A record $R(b,p,a)$ has three positions. An arrow $b\xrightarrow[R]{p}a$ keeps the same record. Selecting an unknown is not the same as swapping two values: selection asks a different question about the original relation. A fixed-parameter arrow is a function; an unresolved triangle is a constraint. This distinction is central to relation-first rather than operator-first notation.
+
+## Reference: operations on relations
+
+| Operation | Action | Example |
+|---|---|---|
+| Select / Resolve | Choose and solve a missing position | $2\xrightarrow[E]{?}8$ gives 3 |
+| Flip | Reverse endpoints, adjust parameter | $A_3\mapsto A_{-3}$ |
+| Swap | Re-express a compatible corner exchange | $A^a_p=M_{-1}A_p$ |
+| Connect | Join shared positions | $A_2M_3$ |
+| Merge | Fuse consecutive same-family arrows | $E_2E_3=E_6$ |
+| Split | Reverse Merge | $M_{12}=M_3M_4$ |
+| Cancel | Remove an inverse pair | $M_3M_{1/3}=I$ |
+| Cross | Exchange adjacent unlike arrows | $A_2M_3=M_3A_6$ |
+| Reverse | Flip every step in reverse order | $(A_2M_3)^{-1}=M_{1/3}A_{-2}$ |
+
+See @sec-paths and @sec-ame-design for proofs and conditions. Select and Resolve are two stages of the same operation: choosing a question does not guarantee that it has a unique answer.
+
+## Connect at any position
+
+Two relations can share a variable at any of their three positions, not only at consecutive endpoints. Sharing denotes equality of the connected values, not an automatic arithmetic operation. The following are examples, rather than additional primitive rules.
+
+| Connection | Meaning |
+|---|---|
+| Output to input | Sequential path |
+| Output to parameter | Nested parameter |
+| Input to input | Common origin |
+| Output to output | Common result |
+| Parameter to parameter | Shared parameter |
+| Input to parameter | A variable used in different roles |
+
+For example, $x\xrightarrow[M]{3}u$ and $u\xrightarrow[A]{1}p$ can connect to the parameter of $2\xrightarrow[E]{p}128$. A compact optional nested spelling is $2\xrightarrow[E]{[x\,M_3A_1]}128$. The brackets mean that the upper path produces a parameter. They are explanatory notation, not new executable syntax.
+
+Resolve $p=7$, then reverse $7\xrightarrow[A]{-1}6\xrightarrow[M]{1/3}2$. This is propagation of information between connected records.
+
+### Flatten only when it helps
+
+A and M permit the input and parameter to exchange places. For $5+(2x+1)=12$ the inner parameter path becomes a simple chain after A commutativity:
+
+$$
+x\xrightarrow[M]{2}\xrightarrow[A]{1}
+\xrightarrow[A]{5}12.
+$$
+
+Merge the additions to $A_6$, reverse, and get $x=3$. Similarly, $7(2x+1)=35$ becomes $x\,M_2A_1M_7\,35$, giving $x=2$.
+
+For result swaps use the two-arrow decompositions in @sec-ame-design. E is intentionally not flattened through a base/exponent or result/exponent swap; it is resolved in place. Earlier candidate labels $E^b,E^a$, explicit port labels such as $E_{a\to p}$, and numeric ports 0/1/2 were explored and set aside in the core notation. They would describe legitimate directions, but impose additional notation. For instance, the earlier alias $E^b_p(x)=p^x$ would have inverse $\log_p x$, and $E^a_p(x)=\log_x p$ would have inverse $p^{1/x}$ on suitable domains. The example of taking 512 to 9 with base two is therefore best expressed as resolving $2\xrightarrow[E]{?}512$, not by naming another inverse operator.
+
+### Shared relations and cancellation
+
+If $u$ and $v$ reach the same result under the same injective fixed-parameter map, then $u=v$. For example, $u\,A_3\,y$ and $v\,A_3\,y$ imply $u=v$. Equal input and output can also force equal parameters when the parameter-to-result map is injective (as in a common-base E relation with base not one).
+
+Do not discard an independently fixed endpoint. For instance, $u+3=10$ and $v+3=10$ imply $u=v$, but the equality alone is weaker than the original pair; retain $u=7$ as well. With a shared existentially quantified result, the two injective paths can be replaced by the corresponding equality, subject to their domains.
+
+A repeated unknown, such as $x^2+x=6$ or $x^x=16$, creates branches. Neither ordinary reversal nor local propagation is guaranteed to solve it. The positive-domain first problem has $x=2$; the unrestricted polynomial also has $x=-3$. The second needs a different solving technique.
+
+## Derived shortcuts, not new primitives
+
+| Shortcut | Construction |
+|---|---|
+| Nest / Share | Connect at a parameter or other shared position |
+| Flatten | Compatible Swap then Connect |
+| Propagate | Resolve then pass the value to connected positions |
+| Sandwich | Cross then Cancel |
+| Reorder same-family steps | Merge then Split |
+| Identity elimination | Remove $A_0$, $M_1$, or $E_1$ on its original domain |
+| Common-origin reduction | Flip, Connect, Merge |
+| Parameter reduction | Merge and compare a unique parameter |
+| Parallel Merge | Combine branches with a specified operation |
+| Pack / Unpack | Change representation of a compatible block |
+
+Two useful sandwich identities are
+
+$$
+A_pM_qA_{-pq}=M_q,
+$$
+
+$$
+M_pE_qM_{p^{-q}}=E_q
+$$
+
+for positive input and positive $p$ in the second identity. For example $A_3M_2A_{-6}=M_2$, and $M_3E_2M_{1/9}=E_2$. No new operator is needed.
+
+The old result-swap aliases also have useful consequences, even though they are not primitive:
+
+| Path | Simplification |
+|---|---|
+| $A^a_pA^a_q$ | $A_{q-p}$ |
+| $A^a_pA_q$ | $A^a_{p+q}$ |
+| $A_pA^a_q$ | $A^a_{q-p}$ |
+| $M^a_pM^a_q$ | $M_{q/p}$ |
+| $M^a_pM_q$ | $M^a_{pq}$ |
+| $M_pM^a_q$ | $M^a_{q/p}$ |
+
+For the M rows use positive input and positive parameters so all intermediate reciprocal steps are defined. In particular each fixed result swap is self-inverse on its domain. All aliases expand to AME paths. For example $A^a_5A_3A^a_{10}A_2=A_4$.
+
+Packing A/M paths into $mx+c$, or positive M/E paths into $cx^r$, can shorten representation; see @sec-computation. No universal ordering of arbitrary A and E steps is supplied. Even though A/M and M/E crossings exist, $(x+1)^2$ cannot be rewritten as $x^2+c$ with a constant shift $c$ valid for all positive $x$.
+
+A shifted power is another derived block: $S_{h,p}=A_{-h}E_pA_h$ represents $(x-h)^p+h$ for $x>h$. Then $S_{h,p}S_{h,q}=S_{h,pq}$ by cancellation, provided the original domain is retained. Different centres cannot generally be merged by this rule.
+
+## A short mental procedure
+
+Start with the original relation. Select the missing corner. If a path is long, look for inverse pairs, merge compatible arrows, cross neighbours only when this exposes a simpler path, and reverse once the useful simplification is complete. A common-source problem may be simpler to solve by Flip, Connect and Merge. Do not insist on drawing a large network or on rewriting an expression that is already easy to evaluate.
+
+For a full path $A_3M_2E_4A_5$, reversal gives $A_{-5}E_{1/4}M_{1/2}A_{-3}$ on the positive-power domain. In unrestricted real arithmetic, an even power may have additional inverse branches. The original relation, not just its visible arrow sequence, determines which answers are valid.
+
+## Triangle-to-triangle manipulation
+
+The three parameters of equivalent sequential routes form another triangle (A for A routes, M for M or E routes). This is Parameter Reduction in @sec-origin. It is distinct from parallel merging, which combines two separate records through a chosen shared corner.
+
+A useful mnemonic is that sequential E merges multiply exponents, whereas multiplication of parallel E results with the same base adds exponents. A shared exponent instead multiplies bases and results, and a shared non-unit result induces harmonic addition of exponents, under the conditions in @sec-origin.
+
+The operation handbook is a reference, not a list of independent formulas to memorise. The aim is to learn a small number of structural moves and derive shortcuts when useful.
