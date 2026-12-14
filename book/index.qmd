@@ -35,6 +35,18 @@ Two cubed is eight. Where do roots and logarithms fit? Choose a question or a co
 
 Some pairs give many answers or none. The [domain rules](foundations.qmd) explain when each question has a unique solution.
 
+## Three relations, not seven operators {.unnumbered}
+
+The goal is to simplify relationships, not to invent a separate symbol for every direction. Two apparent new orientations are already paths made from A, M and E:
+
+$
+A^a_p=M_{-1}A_p,\qquad M^a_p=E_{-1}M_p.
+$
+
+Keep E's three original roles. Merge compatible powers and roots, or turn a logarithm into a simpler multiplication question by finding a common origin.
+
+[Explore the core AME rules, swap examples and E reduction →](ame-design.qmd)
+
 ## How to use this book {.unnumbered}
 
 Start with a triangle, then turn several triangles into a path. The [playground](playground.qmd) can run a path in either direction when the steps are reversible. The [Python API](api.qmd) lets you inspect each calculation.
