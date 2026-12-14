@@ -195,10 +195,10 @@ $$
 Expand both endpoints from their common base, then join the arrows.
 
 ~~~text
-                  E(12)
-       +-----------------------+
-       |                       v
-       2 ---- E(3) ----> 2^3 -- E(?) --> 2^12
+                    E(12)
+       +------------------------------------+
+       |                                    v
+       2 ---- E(3) ----> 2^3 ---- E(?) ----> 2^12
 ~~~
 
 The two paths have the same starting value and the same ending value. Merge the lower path and compare its parameter with the direct route:
