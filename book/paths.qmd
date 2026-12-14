@@ -55,3 +55,5 @@ The expression $(3(x+2)-6)^2/9$ requires $x>0$ in this model. Read each row as a
 ## Swapping corners
 
 Exchanging $b,p$ preserves A and M by commutativity. It changes E in general since $2^3=8$ and $3^2=9$. To exchange parameter and result, hold the old result $a$ fixed and ask what parameter goes with a new input $x$. For A, $M_{-1}A_a$ yields $a-x$. For M, $E_{-1}M_a$ yields $a/x$ only for positive $x$ under our E convention. At negative $x$ ordinary division still works but that decomposition fails. Use logarithms directly for the E parameter.
+
+See [Three relations, not seven operators](ame-design.qmd) for the complete Swap table, worked A/M swap equations and the decision to preserve E's original roles.
