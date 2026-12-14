@@ -12,7 +12,7 @@ Use Merge from @sec-paths to find an exponent without expanding the powers. What
 
 ## Two routes, one endpoint
 
-Starting at two, three doublings produce eight. Twelve produce 4096. If the missing power is $s$, Merge gives $3s=12$, hence $s=4$. Equivalently, go backwards from eight to two with $E_{1/3}$, then forward with $E_{12}$. Their merged parameter is four.
+Three factors of two produce eight. Twelve factors of two produce 4096. If the missing power is $s$, Merge gives $3s=12$, hence $s=4$. Equivalently, go backwards from eight to two with $E_{1/3}$, then forward with $E_{12}$. Their merged parameter is four.
 
 **Proof (thm-origin).** Suppose the direct parameter is $q$ and the first leg uses $p$. Uniqueness in @sec-found lets us equate the direct and merged parameters. Solving the resulting equation gives the last column.
 
